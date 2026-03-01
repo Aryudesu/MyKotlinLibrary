@@ -1,13 +1,16 @@
 package mylibrary
 
+/** 圧縮要素 */
 data class RLEElem<T> (
     val value: T,
     val count: Int
 )
 
+/** ランレングス圧縮 */
 class RunLength<T>(
     private val equals: (T, T) -> Boolean = { a, b -> a == b }
 ) {
+    // データ管理配列
     val arrayData: ArrayDeque<RLEElem<T>> = ArrayDeque()
 
     /** データをプッシュします */
@@ -17,7 +20,7 @@ class RunLength<T>(
             return
         }
         val dat = arrayData.removeLast()
-        if (dat.value == value) {
+        if (equals(dat.value, value)) {
             arrayData.add(RLEElem(dat.value, dat.count + 1))
         } else {
             arrayData.add(dat)
@@ -32,7 +35,7 @@ class RunLength<T>(
             return
         }
         val dat = arrayData.removeFirst()
-        if (dat.value == value) {
+        if (equals(dat.value, value)) {
             arrayData.addFirst(RLEElem(dat.value, dat.count + 1))
         } else {
             arrayData.addFirst(dat)
